@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About</title>
+</head>
+<body>
+    <p>상세 페이지</p>
+    <a href="/static">HOME</a>
+    <button onclick="getstd()">정보가져오기</button>
+    <div id="result"></div>
+</body>
+</html>
+<script>
+    function getstd() {
+        fetch("/ai/student")
+            .then(response=>response.json())
+            .then(data=>{
+                document.getElementById("result").innerHTML=`
+                    이름 : ${data.name} <br>
+                    나이 : ${data.age} <br>
+                    직업 : ${data.job} <br>
+                `
+            })
+            .catch(error => {
+                alert("api 실패");
+            });
+    }
+</script>
